@@ -40,7 +40,7 @@ const T = {
     wardrobeNote: "꾸미기 아이템은 판매 준비 중이에요.",
     finalTitle: "다음 휴식은 햄스터와 함께.",
     finalBody: "설치하고 알림 간격을 고르면 돼요.",
-    brand: '기지개햄',
+    brand: '기지개햄 · 베타',
     title: "<span class=\"headline-line\">컴퓨터 앞에서</span><span class=\"headline-line\">쉬는 걸 잊는다면.</span>",
     lead: "<span class=\"copy-line\">20분마다 햄스터가 알려줘요.</span><span class=\"copy-line\">잠깐 먼 곳을 보고 기지개를 켜세요.</span>",
     pageTitle: "기지개햄 | 눈 휴식·스트레칭 알림 앱 (맥·윈도우)",
@@ -60,14 +60,16 @@ const T = {
     os: {
       mac: {
         specs: 'macOS(인텔·Apple Silicon 모두) · 3.9MB · 업데이트 확인 외엔 인터넷 안 씀 · 무료',
-        ctaHint: '처음 열 때만 우클릭 → 열기',
+        ctaHint: 'macOS는 첫 실행 시 보안 경고를 표시할 수 있어요.',
+        beta: true,
+        betaNote: '기지개햄은 베타예요. 설치가 부담되면 설치 없이 데모를 체험해보세요.',
         download: DOWNLOAD_MAC,
         inst1: '앱을 <b>응용 프로그램</b>으로 옮겨요.',
-        inst2: '앱을 <b>우클릭 → 열기</b>.',
+        inst2: '앱을 열어요. 보안 경고가 나타나면 애플의 안내를 확인하세요.',
         inst3: '메뉴바에 햄스터가 생기면 끝.',
         warnTitle: '"확인되지 않은 개발자"라고 뜨나요?',
         warnBody:
-          '고장이 아니에요. 애플 서명이 없어서 더블클릭은 맥이 막아요. 우클릭(또는 control+클릭) → 열기 → 한 번 더 열기. 새 버전마다 한 번씩 필요해요.',
+          '현재 macOS 배포본은 Apple Developer ID로 서명하거나 공증받지 않은 베타입니다. macOS의 보안 기능(Gatekeeper)이 개발자를 확인할 수 없다는 경고를 표시하거나 실행을 막을 수 있어요. <a href="https://support.apple.com/ko-kr/102445">Apple 안내</a>를 확인하거나 설치 없이 데모를 이용하세요.',
       },
       win: {
         specs: 'Windows(베타) · 1.5MB · 업데이트 확인 외엔 인터넷 안 씀 · 무료',
@@ -125,7 +127,7 @@ const T = {
     wardrobeNote: "Accessory packs are being prepared for sale.",
     finalTitle: "Take your next break with a hamster.",
     finalBody: "Install it and choose your reminder interval.",
-    brand: 'Hamstretch',
+    brand: 'Hamstretch · Beta',
     title: "<span class=\"headline-line\">Forget to take breaks</span><span class=\"headline-line\">at your computer?</span>",
     lead: "<span class=\"copy-line\">A hamster reminds you every 20 minutes.</span><span class=\"copy-line\">Look into the distance, then stretch.</span>",
     pageTitle: "Hamstretch | Eye Break & Desk Stretch Reminders for Mac and Windows",
@@ -143,14 +145,16 @@ const T = {
     os: {
       mac: {
         specs: 'macOS (Intel & Apple Silicon) · 3.9MB · online only to check for updates · free',
-        ctaHint: 'First launch: right-click → Open',
+        ctaHint: 'macOS may show a security warning on first launch.',
+        beta: true,
+        betaNote: 'Hamstretch is in beta. Try the web demo first if you prefer not to install it.',
         download: DOWNLOAD_MAC,
         inst1: 'Drag the app into <b>Applications</b>.',
-        inst2: '<b>Right-click → Open</b> the app.',
+        inst2: 'Open the app. Check Apple’s guidance if you see a security warning.',
         inst3: 'A hamster appears in your menu bar.',
         warnTitle: 'Does macOS say the developer cannot be verified?',
         warnBody:
-          'Nothing is broken. The app is unsigned, so a plain double-click gets blocked. Right-click (or control-click) → Open → Open again. Once per new version.',
+          'The macOS beta is not signed with an Apple Developer ID or notarized. Gatekeeper may warn that the developer cannot be verified or prevent the app from opening. See <a href="https://support.apple.com/en-us/102445">Apple’s guidance</a> or use the web demo without installing.',
       },
       win: {
         specs: 'Windows (beta) · 1.5MB · online only to check for updates · free',
@@ -257,7 +261,7 @@ function apply(lang, os) {
   // 설치 요령은 받을 수 있게 됐을 때만 의미가 있다. 버튼과 같이 나오고 같이 사라진다.
   document.querySelector('.hint').hidden = !t.download;
 
-  // 베타 안내는 윈도우를 골랐을 때만 보인다.
+  // 선택한 운영체제의 배포본이 베타일 때 안내를 표시한다.
   const betaNote = document.getElementById('betaNote');
   betaNote.hidden = !t.beta;
 
