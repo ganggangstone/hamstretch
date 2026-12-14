@@ -324,15 +324,21 @@ function paintLook() {
 }
 drawHamster(document.getElementById('defaultPet'), { gear: ['glasses'], base: 'wheel' });
 const pack = window.DEMO_PACKS?.[0];
-for (const [id, item] of Object.entries({ ...pack?.accessories, ...pack?.bases })) {
-  const button = document.createElement('button');
-  button.type = 'button'; button.dataset.gear = id;
-  button.textContent = item.name?.[lang] ?? item.name?.en ?? id;
-  button.addEventListener('click', () => {
-    previewGear.has(id) ? previewGear.delete(id) : previewGear.add(id);
-    paintLook();
-  });
-  document.getElementById('gearChoices').append(button);
+if (pack) {
+  for (const [id, item] of Object.entries({ ...pack?.accessories, ...pack?.bases })) {
+    const button = document.createElement('button');
+    button.type = 'button'; button.dataset.gear = id;
+    button.textContent = item.name?.[lang] ?? item.name?.en ?? id;
+    button.addEventListener('click', () => {
+      previewGear.has(id) ? previewGear.delete(id) : previewGear.add(id);
+      paintLook();
+    });
+    document.getElementById('gearChoices').append(button);
+  }
+  document.getElementById('resetLook').addEventListener('click', () => { previewGear.clear(); paintLook(); });
+  paintLook();
+} else {
+  document.getElementById('customPet').closest('figure').hidden = true;
+  document.getElementById('gearChoices').hidden = true;
+  document.getElementById('resetLook').hidden = true;
 }
-document.getElementById('resetLook').addEventListener('click', () => { previewGear.clear(); paintLook(); });
-paintLook();
